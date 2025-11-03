@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juchan Kim - Personal Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 160px);
+        }
+
+        .section {
+            display: none;
+            padding: 3rem 0;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Section */
+        .home-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 2rem;
+        }
+
+        .profile-section {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #666;
+        }
+
+        .profile-info h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info h2 {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-weight: normal;
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: #2980b9;
+        }
+
+        /* CV Section */
+        .cv-section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .cv-section h2 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .cv-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .cv-item h3 {
+            color: #34495e;
+            margin-bottom: 0.3rem;
+        }
+
+        .cv-item .date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        /* Publications Section */
+        .publication-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .publication-item h4 a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .publication-item h4 a:hover {
+            text-decoration: underline;
+        }
+        
+        .publication-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .publication-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .publication-item .authors {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .publication-item .venue {
+            color: #3498db;
+            font-style: italic;
+        }
+
+        /* News Section */
+        .news-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+
+        .news-item .date {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .news-item h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .profile-section {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .profile-info h1 {
+                font-size: 2rem;
+            }
+        }
+    
+        /* Prevent long publication titles from getting cut off */
+        .publication-item h4, .publication-item .venue {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+        .publication-item {
+            overflow: visible;
+        }
+        .pub-actions a {
+            display: inline-block;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            text-decoration: none;
+            background: #2c3e50;
+            color: #fff;
+            font-size: 0.9rem;
+            margin-top: 0.4rem;
+        }
+        .pub-actions a:hover {
+            opacity: 0.9;
+        }
+
+    
+        /* --- Header overlay & anchor offset fixes --- */
+        html { scroll-padding-top: 80px; }
+        .section { scroll-margin-top: 80px; }
+        body { padding-top: 80px; } /* push content below fixed header */
+
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Juchan Kim</div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#cv" class="nav-link" data-section="cv">CV</a></li>
+                <li><a href="#publications" class="nav-link" data-section="publications">Publications</a></li>
+                <li><a href="#news" class="nav-link" data-section="news">News</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="home-content">
+                <div class="profile-section">
+                    <div class="profile-image">
+                        <img src="main_image.jpeg" alt="Juchan Kim" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                    </div>
+                    <div class="profile-info">
+                        <h1>Juchan Kim</h1>
+                        <h2>Ph.D-M.S Combined / Ulsan National Institute of Science and Technology(UNIST)</h2>
+                        <p>I'm currently in Ph.D-M.S combined course in the department of industrial engineering at UNIST(Ulsan National Institute of Science and Technology),
+                            focusing on machine learning and portfolio optimization.</p>
+                            </p>
+                        <p>My research interests include machine learning, portfolio optimization, and their applications.</p>
+                        <p>Email: joc6021@unist.ac.kr </p>
+                        <div class="social-links">
+                            <a href="https://github.com/Juchan-6021">GitHub</a>
+                            <a href="https://www.linkedin.com/in/juchan-kim-11a846249/">LinkedIn</a>
+                            <a href="https://scholar.google.com/citations?user=YOURID">Google Scholar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <div class="home-content" style="margin-top:1.2rem;">
+                <h3 style="margin-bottom:0.8rem;">Latest News</h3>
+                <ul id="home-latest-news" style="list-style:disc;padding-left:1.2rem;"></ul>
+            </div>
+
+        </section>
+
+        <!-- CV Section -->
+        <section id="cv" class="section">
+            <div class="cv-section">
+                <h2>Education</h2>
+                <div class="cv-item">
+                    <h3>Ph.D-M.S combined course in Industrial Engineering</h3> 
+                    <p class="date">2024 -</p>
+                    <p>Ulsan National Institute of Science and Technology (UNIST)</p>
+                    <p>Advisor: Yongjae Lee</p>
+                </div>
+                <div class="cv-item">
+                    <h3>Bachelor of Science in Mathematical Science(Summa Cum Laude)</h3>
+                    <p class="date">2018 - 2024</p>
+                    <p>Ulsan National Institute of Science and Technology (UNIST) </p>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h2>Teaching Assistant</h2>
+                <div class="cv-item">
+                    <h3>Time Series Analysis</h3> <p class="date">2024, 2025</p>
+                    <p>Ulsan National Institute of Science and Technology(UNIST)</p>
+                </div>
+                <div class="cv-item">
+                    <h3>AI for Finance</h3> <p class="date">2024</p>
+                    <p>Ulsan National Institute of Science and Technology(UNIST)</p>
+                </div>
+                <div class="cv-item">
+                    <h3>Calculus I, II</h3> <p class="date">2019, 2022</p>
+                    <p>Ulsan National Institute of Science and Technology(UNIST)</p>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h2>Award and honor</h2>
+                <div class="cv-item">
+                    <h3>Dean’s Award</h3><p class="date">2023.02</p>
+                    <p>Department of Mathematical Science, UNIST</p>
+                </div>
+                <div class="cv-item">
+                    <h3>Development Scholarship</h3><p class="date">2022.12</p>
+                    <p>Department of Mathematical Science, UNIST</p>
+                </div>
+            </div>
+
+            <div class="cv-section">
+                <h2>Technical Skills</h2>
+                <div class="cv-item">
+                    <p><strong>Programming Languages:</strong> Python, Linux</p>
+                    <p><strong>AI/ML Frameworks:</strong> PyTorch, Scikit-learn</p>
+                    <p><strong>Others:</strong> Git, Docker</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications Section -->
+        <section id="publications" class="section">
+            <h2 style="margin-bottom: 2rem;">Publications</h2>
+            
+            <div class="publication-category">
+                <div class="publication-item">
+                    <h4>
+                        <a href="https://arxiv.org/abs/2508.10776">
+                            Estimating Covariance for Global Minimum Variance Portfolio: A Decision-Focused Learning Approach
+                        </a>
+                    </h4>
+                    <p class="authors"><strong>Juchan Kim</strong>, Inwoo Tae, Yongjae Lee</p>
+                    <p class="venue">6th ACM International Conference on AI in Finance (ICAIF'25)</p>
+                </div>
+            </div>
+        
+            <div class="publication-category">
+                <h3>Working Papers</h3>
+                <div class="publication-item">
+                    <h4>Preference-Informed Portfolio Optimization</h4>
+                    <p class="authors"><strong>Juchan Kim</strong>, Yoontae Hwang, Yongjae Lee</p>
+                    <p class="venue">Working</p>
+                </div>
+            </div>
+        
+            <div class="publication-category">
+                <h3>Non-archival Papers</h3>
+                <div class="publication-item">
+                    <h4>Taxonomy of Retail Investors</h4>
+                    <p class="authors"><strong>Juchan Kim</strong>, Yongjae Lee</p>
+                    <p class="venue">Workshop on achine Learning for Financial Wellness: Human-Centric Recommender Systems, ICAIF' 24</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section id="news" class="section">
+            <h2 style="margin-bottom: 2rem;">News & Updates</h2>
+            <div id="news-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Juchan Kim. All rights reserved. | Last updated: July 30th, 2025</p>
+        </div>
+    </footer>
+
+    <script>
+
+        // === News data model ===
+        const NEWS = [
+            {"date":"2025-09-29","title":"One paper is accepted to the 6th ACM International Conference on AI in Finance (ICAIF'25)."},
+        ];
+
+        // Render news list (all) and latest 10 on home
+        function renderNews() {
+            const newsSection = document.getElementById('news');
+            const newsContainer = newsSection.querySelector('#news-list');
+            newsContainer.innerHTML = '';
+
+            // sort desc by date
+            const sorted = [...NEWS].sort((a,b) => (a.date < b.date ? 1 : -1));
+
+            // render all items in News page
+            sorted.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                div.innerHTML = `<p class="date">${item.date}</p><h3>${item.title}</h3>`;
+                newsContainer.appendChild(div);
+            });
+
+            // render latest 10 on Home
+            const homeLatest = document.getElementById('home-latest-news');
+            if (homeLatest) {
+                homeLatest.innerHTML = '';
+                sorted.slice(0,10).forEach(item => {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span class="date" style="color:#7f8c8d;margin-right:8px;">${item.date}</span> ${item.title}`;
+                    homeLatest.appendChild(li);
+                });
+            }
+        }
+
+
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            renderNews();
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and sections
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    sections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
